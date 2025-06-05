@@ -9,17 +9,11 @@ variables:
   # Avoid needlessly increasing our TCB with native_compute
   COQEXTRAFLAGS: "-native-compiler no"
 
-.only_branches: &only_branches
-  only:
-  - /^master/@iris/iris
-  - /^ci/@iris/iris
-
 .only_mr: &only_mr
   only:
   - merge_requests
 
 .template: &template
-  <<: *only_branches
   stage: build
   interruptible: true
   tags:
