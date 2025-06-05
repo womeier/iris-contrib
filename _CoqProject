@@ -15,5 +15,13 @@
 -arg -w -arg -deprecated-dirpath-Coq
 
 
+## prelude
 theories/prelude/options.v
 theories/prelude/prelude.v
+
+
+## Iris additions
+
+## stdpp additions
+theories/stdpp/list.v
+
