@@ -1,0 +1,25 @@
+opam-version: "2.0"
+maintainer: "Vincent Lafeychine <vincent.lafeychine@proton.me>, Lennard Gäher <gaeher@mpi-sws.org>"
+authors: "Iris contributors"
+license: "BSD-3-Clause"
+homepage: "https://iris-project.org/"
+bug-reports: "https://gitlab.mpi-sws.org/iris/iris-contrib/issues"
+dev-repo: "git+https://gitlab.mpi-sws.org/iris/iris-contrib.git"
+version: "dev"
+
+synopsis: "Community contributions to the Higher-Order Concurrent Separation Logic Framework Iris"
+description: """
+Iris-contrib contains community contributions to Iris.
+"""
+tags: [
+]
+
+depends: [
+  "coq" { (>= "8.19" & < "9.1~") | (= "dev") }
+  "coq-iris" { (= "dev.2025-06-05.1.71039151") | (= "dev") }
+]
+
+build: [make "-j%{jobs}%"]
+install: [make "install"]
+
+
