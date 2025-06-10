@@ -21,7 +21,7 @@ theories/prelude/prelude.v
 
 
 ## Iris additions
+theories/iris/bi/big_op.v
 
 ## stdpp additions
 theories/stdpp/list.v
-
