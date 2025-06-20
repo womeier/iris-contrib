@@ -1,0 +1,24 @@
+This changelog will document all additions, modifications or deletions.
+
+Each entry should be in the following format: `YYYY-MM-DD: <Action>, by <contribution>`.
+
+Actions should take one be of the following forms:
+ - `Add <lemma name> to <module name>`;
+ - `Delete <lemma name> from <module name>`;
+ - `Move <lemma name> from <module name> to <new module name>`, or;
+ - `Rename <lemma name> to <new lemma name>`.
+
+With each new release of Iris, a new chapter will be created, allowing one to find oneself.
+
+
+## Iris master
+
+- 2025-06-10: Add `big_sepL_guarded'` and `big_sepL_guarded_eq` to
+  `iris/bi/big_op.v` by Johannes Hostert
+
+- 2025-06-05: Add `list_max_insert`, `list_max_le_lookup`,
+  `list_lookup_omap_Some`, `Forall_Forall_cb`, `Forall_iff_strong`,
+  `Forall_impl_strong`, `Forall_elem_of_iff`, `Forall2_eq`, `zip_flip`,
+  `zip_assoc_r`, `zip_assoc_l`, `zip_fmap_l`, `zip_fmap_r`, `zip_app`,
+  `map_fmap`, `elem_of_cons_dec` and `list_subseteq_mjoin` to `stdpp/list.v`, by
+  Lennard Gäher.
