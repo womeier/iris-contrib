@@ -13,6 +13,9 @@ With each new release of Iris, a new chapter will be created, allowing one to fi
 
 ## Iris master
 
+- 2025-07-02: Add a `map_transpose` operation on finite maps along 
+  with `map_transpose_lookup`, by Rudy Peterson.
+
 - 2025-06-10: Add `big_sepL_guarded'` and `big_sepL_guarded_eq` to
   `iris/bi/big_op.v` by Johannes Hostert
 
