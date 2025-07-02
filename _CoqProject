@@ -27,3 +27,4 @@ theories/iris/bi/big_op.v
 
 ## stdpp additions
 theories/stdpp/list.v
+theories/stdpp/fin_maps.v
