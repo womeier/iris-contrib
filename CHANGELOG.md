@@ -13,6 +13,10 @@ With each new release of Iris, a new chapter will be created, allowing one to fi
 
 ## Iris master
 
+- 2025-07-04: Add `map_inj`, `map_inj_empty`, `map_inj_submap`,
+  `map_inj_insert`, `map_inj_insert_not_img`, `map_inj_lookup_unique`,
+  `map_inj_lookup_unique_dom_img` to `stddp/fin_maps.v`, by Isaac van Bakel.
+
 - 2025-07-02: Add a `map_transpose` operation on finite maps along 
   with `map_transpose_lookup`, by Rudy Peterson.
 
