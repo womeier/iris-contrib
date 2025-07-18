@@ -77,8 +77,8 @@ Lemma Forall_elem_of_iff {X} (P : X → Prop) l :
 Proof.
   rewrite Forall_lookup.
   split.
-  - intros ? ? (i & Hel)%elem_of_list_lookup_1. eauto.
-  - intros Hel i x Hlook%elem_of_list_lookup_2. eauto.
+  - intros ? ? (i & Hel)%list_elem_of_lookup_1. eauto.
+  - intros Hel i x Hlook%list_elem_of_lookup_2. eauto.
 Qed.
 
 Lemma Forall2_eq {A} (l1 l2 : list A) :

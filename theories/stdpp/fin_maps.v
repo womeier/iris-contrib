@@ -33,15 +33,15 @@ Section map_transpose.
       rewrite lookup_fmap. destruct (m2 !! j) as [x |] eqn:Hlookupj2; simpl.
       + destruct (map_transpose (M1:=M1) (M2:=M2) m !! j) as [m1 |] eqn:Hlookupjt;
           rewrite Hlookupjt /=; destruct (decide (i1 = i)) as [-> | Hi1].
-        * rewrite lookup_insert (lookup_union_Some_l _ _ _ x) // lookup_singleton //.
+        * rewrite lookup_insert_eq (lookup_union_Some_l _ _ _ x) // lookup_singleton_eq //.
         * rewrite lookup_insert_ne // lookup_union_r ?lookup_singleton_ne //.
           specialize IHm with i j. rewrite Hlookupjt /= // in IHm.
-        * rewrite lookup_insert lookup_singleton //.
+        * rewrite lookup_insert_eq lookup_singleton_eq //.
         * rewrite lookup_insert_ne // lookup_singleton_ne //.
           specialize IHm with i j. rewrite Hlookupjt /= // in IHm.
       + rewrite union_with_None_l IHm.
         destruct (decide (i1 = i)) as [-> | Hi1].
-        * rewrite lookup_insert /= Hnone Hlookupj2 //.
+        * rewrite lookup_insert_eq /= Hnone Hlookupj2 //.
         * rewrite lookup_insert_ne //.
   Qed.
 End map_transpose.
@@ -76,10 +76,10 @@ Section map_inj.
     intros Himg Hinj k1 k2 ?? Hlookupk1 Hlookupk2.
     destruct ((decide (k = k1)), (decide (k = k2))) as [[<-|?] [<-|?]].
     - done.
-    - rewrite lookup_insert in Hlookupk1. inversion Hlookupk1. subst.
+    - rewrite lookup_insert_eq in Hlookupk1. inversion Hlookupk1. subst.
       rewrite lookup_insert_ne // in Hlookupk2.
       by apply Himg.
-    - rewrite lookup_insert in Hlookupk2. inversion Hlookupk2. subst.
+    - rewrite lookup_insert_eq in Hlookupk2. inversion Hlookupk2. subst.
       rewrite lookup_insert_ne // in Hlookupk1.
       intros ?%symmetry.
       by eapply symmetry, Himg.
