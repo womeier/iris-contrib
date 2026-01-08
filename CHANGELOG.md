@@ -13,6 +13,9 @@ With each new release of Iris, a new chapter will be created, allowing one to fi
 
 ## Iris master
 
+- 2026-01-08: Add a multiset codomain operator `gmap_codom` for `FinMap`s and prove some
+    theories about it, by Johannes Hostert.
+
 - 2025-07-04: Add `map_inj`, `map_inj_empty`, `map_inj_submap`,
   `map_inj_insert`, `map_inj_insert_not_img`, `map_inj_lookup_unique`,
   `map_inj_lookup_unique_dom_img` to `stddp/fin_maps.v`, by Isaac van Bakel.
