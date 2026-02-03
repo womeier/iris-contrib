@@ -59,6 +59,7 @@ trigger-iris.dev:
     STDPP_REPO: "iris/stdpp"
     IRIS_REPO: "iris/iris"
     OPAM_PINS: "coq version 9.0.0   git+https://gitlab.mpi-sws.org/$STDPP_REPO#$STDPP_REV   rocq-iris.dev git git+https://gitlab.mpi-sws.org/$IRIS_REPO#$IRIS_REV"
+    UPDATE_OPAM_DEPS: "1"
   except:
   only:
   - triggers
