@@ -16,7 +16,7 @@ tags: [
 
 depends: [
   "coq" { (>= "8.20" & < "9.2~") | (= "dev") }
-  "rocq-iris" { (= "dev.2026-02-03.0.849f50f4") | (= "dev") }
+  "rocq-iris" { (= "dev.2026-02-05.1.694ca8cd") | (= "dev") }
 ]
 
 build: [make "-j%{jobs}%"]
