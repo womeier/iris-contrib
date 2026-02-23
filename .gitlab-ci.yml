@@ -33,11 +33,11 @@ variables:
 
 ## Build jobs
 
-# The newest version runs with timing.
-build-coq.9.0.0:
+# The newest version.
+build-rocq.9.1.0:
   <<: *template
   variables:
-    OPAM_PINS: "coq version 9.0.0"
+    OPAM_PINS: "rocq-core version 9.1.0 rocq-stdlib version 9.0.0"
     DENY_WARNINGS: "1"
     MANGLE_NAMES: "1"
     # OPAM_PKG: "1"
@@ -46,20 +46,21 @@ build-coq.9.0.0:
   interruptible: false
 
 # The newest version also runs in MRs, without timing.
-build-coq.9.0.0-mr:
+build-rocq.9.1.0-mr:
   <<: *template
   <<: *only_mr
   variables:
-    OPAM_PINS: "coq version 9.0.0"
+    OPAM_PINS: "rocq-core version 9.1.0 rocq-stdlib version 9.0.0"
     DENY_WARNINGS: "1"
     MANGLE_NAMES: "1"
 
+# Nightly job against iris-dev
 trigger-iris.dev:
   <<: *template
   variables:
     STDPP_REPO: "iris/stdpp"
     IRIS_REPO: "iris/iris"
-    OPAM_PINS: "coq version 9.0.0   git+https://gitlab.mpi-sws.org/$STDPP_REPO#$STDPP_REV   rocq-iris.dev git git+https://gitlab.mpi-sws.org/$IRIS_REPO#$IRIS_REV"
+    OPAM_PINS: "rocq-core version 9.1.0 rocq-stdlib version 9.0.0 git+https://gitlab.mpi-sws.org/$STDPP_REPO#$STDPP_REV git+https://gitlab.mpi-sws.org/$IRIS_REPO#$IRIS_REV"
     UPDATE_OPAM_DEPS: "1"
   except:
   only:

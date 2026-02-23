@@ -15,11 +15,10 @@ tags: [
 ]
 
 depends: [
-  "coq" { (>= "8.20" & < "9.2~") | (= "dev") }
+  "rocq-core" { (>= "9.0" & < "9.3~") | (= "dev") }
+  "rocq-stdlib"
   "rocq-iris" { (= "dev.2026-02-17.0.d4cb3274") | (= "dev") }
 ]
 
 build: [make "-j%{jobs}%"]
 install: [make "install"]
-
-
