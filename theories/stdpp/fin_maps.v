@@ -36,9 +36,11 @@ Section map_transpose.
         * rewrite lookup_insert_eq (lookup_union_Some_l _ _ _ x) // lookup_singleton_eq //.
         * rewrite lookup_insert_ne // lookup_union_r ?lookup_singleton_ne //.
           specialize IHm with i j. rewrite Hlookupjt /= // in IHm.
-        * rewrite lookup_insert_eq lookup_singleton_eq //.
-        * rewrite lookup_insert_ne // lookup_singleton_ne //.
-          specialize IHm with i j. rewrite Hlookupjt /= // in IHm.
+        * rewrite !lookup_insert_eq/=//.
+        * rewrite !lookup_insert_ne/=//.
+          specialize IHm with i j.
+          rewrite Hlookupjt /= // in IHm.
+          rewrite -IHm. apply lookup_empty.
       + rewrite union_with_None_l IHm.
         destruct (decide (i1 = i)) as [-> | Hi1].
         * rewrite lookup_insert_eq /= Hnone Hlookupj2 //.
