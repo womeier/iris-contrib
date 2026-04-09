@@ -16,7 +16,7 @@ tags: [
 
 depends: [
   "rocq-core" { (>= "9.0" & < "9.3~") | (= "dev") }
-  "rocq-stdlib" { (>= "9.1") | (= "dev") }
+  "rocq-stdlib" { (>= "9.0") | (= "dev") }
   "rocq-iris" { (= "dev.2026-04-08.2.b440720a") | (= "dev") }
 ]
 
