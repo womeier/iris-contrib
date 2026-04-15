@@ -17,7 +17,15 @@
       perSystem =
         { pkgs, ... }:
         {
-          packages = import ./nix/pkgs { inherit pkgs; };
+          packages = builtins.removeAttrs (import ./nix/pkgs { inherit pkgs; }) [
+            "callPackage"
+            "mkRocqDerivation"
+            "newScope"
+            "overrideScope"
+            "rocqPackages"
+            "packages"
+          ];
+
           formatter = pkgs.nixfmt-tree;
         };
     };

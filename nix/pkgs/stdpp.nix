@@ -1,4 +1,5 @@
 {
+  mkRocqDerivation,
   rocqPackages,
   version ? null,
 }:
@@ -23,7 +24,14 @@ mkRocqDerivation {
     "1.13.0".sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
     "1.12.0".sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
   };
-  releaseRev = v: "rocq-stdpp-${v}";
+  releaseRev =
+    v:
+    if v == "1.12.0" then
+      "coq-stdpp-1.12.0"
+    else if lib.length (lib.splitVersion v) == 3 then
+      "stdpp-${v}"
+    else
+      v;
 
   propagatedBuildInputs = [ stdlib ];
 

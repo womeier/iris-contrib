@@ -6,7 +6,7 @@
 with rocqPackages;
 mkRocqDerivation {
   pname = "iris-contrib";
-  opam-name = "rocq-iris-contrib";
+
   src = ./../..;
   version = "nightly";
 

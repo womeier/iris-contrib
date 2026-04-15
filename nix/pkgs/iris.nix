@@ -1,13 +1,15 @@
 {
+  mkRocqDerivation,
   rocqPackages,
   stdpp,
   version ? null,
 }:
 
 with rocqPackages;
+with lib.versions;
 let
   case = case: out: { inherit case out; };
-  versions = with lib.versions; [
+  versions = [
     (case (range "9.0" "9.2") "4.4.0")
     (case (range "9.0" "9.2") "4.5.0")
   ];
@@ -24,7 +26,7 @@ mkRocqDerivation {
     "4.5.0".sha256 = "sha256-oGqo+W1prLtAwRwo2U15VGhmrkDIPPE6uMbNrTa8iAQ=";
     "4.4.0".sha256 = "sha256-zpuaIdH2ScOuZB0Vt1TEHAbsmcT1DyoDsJpftT1M7qw=";
   };
-  releaseRev = v: "iris-${v}";
+  releaseRev = v: if lib.length (lib.splitVersion v) == 3 then "iris-${v}" else v;
 
   propagatedBuildInputs = [ stdpp ];
 
