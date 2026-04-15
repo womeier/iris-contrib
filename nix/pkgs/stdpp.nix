@@ -1,5 +1,6 @@
 {
   mkRocqDerivation,
+  stdlib ? rocqPackages.stdlib,
   rocqPackages,
   version ? null,
 }:
