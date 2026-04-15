@@ -8,10 +8,10 @@
 with rocqPackages;
 with lib.versions;
 let
-  case = case: out: { inherit case out; };
+  case = cases: out: { inherit cases out; };
   versions = [
-    (case (range "9.0" "9.2") "4.4.0")
-    (case (range "9.0" "9.2") "4.5.0")
+    (case [(range "9.0" "9.2") (isEq "1.13.0")] "4.5.0")
+    (case [(range "9.0" "9.2") (isEq "1.12.0")] "4.4.0")
   ];
 in
 mkRocqDerivation {
@@ -20,7 +20,7 @@ mkRocqDerivation {
   owner = "iris";
 
   inherit version;
-  defaultVersion = lib.switch rocq-core.rocq-version versions null;
+  defaultVersion = lib.switch [ rocq-core.rocq-version stdpp.version ] versions null;
 
   release = {
     "4.5.0".sha256 = "sha256-oGqo+W1prLtAwRwo2U15VGhmrkDIPPE6uMbNrTa8iAQ=";
