@@ -1,30 +1,41 @@
 {
   mkRocqDerivation,
-  stdlib ? rocqPackages.stdlib,
   rocqPackages,
   version ? null,
 }:
 
 with rocqPackages;
+with rocqPackages.lib;
 let
-  case = case: out: { inherit case out; };
-  versions = with lib.versions; [
-    (case (range "9.0" "9.2") "1.13.0")
-    (case (range "9.0" "9.1") "1.12.0")
+  releases = [
+    {
+      version = "1.13.0";
+      sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
+
+      constraints = {
+        rocq-core = lib.versions.range "9.0" "9.2";
+      };
+    }
+    {
+      version = "1.12.0";
+      sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
+
+      constraints = {
+        rocq-core = lib.versions.range "9.0" "9.2";
+      };
+    }
   ];
 in
 mkRocqDerivation {
+  inherit version;
+
   pname = "stdpp";
   domain = "gitlab.mpi-sws.org";
   owner = "iris";
 
-  inherit version;
-  defaultVersion = lib.switch rocq-core.rocq-version versions null;
+  defaultVersion = getRocqDefaultVersion rocqPackages releases;
+  release = getRocqReleases releases;
 
-  release = {
-    "1.13.0".sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
-    "1.12.0".sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
-  };
   releaseRev =
     v:
     if v == "1.12.0" then
