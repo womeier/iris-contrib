@@ -38,6 +38,13 @@ with prev.pkgs.lib; {
         (map mkCase versions)
         null;
 
+    useRocqMaster =
+      drv: hash:
+      prev.pkgs.rocqPackages.lib.overrideRocqDerivation {
+        defaultVersion = "master";
+        release."master".hash = hash;
+      } drv;
+
     removeScopeAttrs =
       attrs:
       removeAttrs attrs [

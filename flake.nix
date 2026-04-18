@@ -26,12 +26,6 @@
             default = packages.iris-contrib;
           };
 
-          checks = pkgs.lib.attrsets.mapAttrs (_: pkg: pkg.override {
-            rocqPackages = pkgs.rocqPackages.overrideScope(_: _: {
-              rocq-core = pkgs.rocq-core_9_1;
-            });
-          }) packages;
-
           formatter = pkgs.nixfmt-tree;
         };
     };

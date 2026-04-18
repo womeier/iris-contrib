@@ -10,7 +10,7 @@ let
   releases = [
     {
       version = "1.13.0";
-      sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
+      sha256 = "sha256-kj8oBzarsLB4DDQ43yz4ViQbyzuISqext28wC2Fh3Sw=";
 
       constraints = {
         rocq = lib.versions.range "9.0" "9.2";
