@@ -2,31 +2,41 @@ final: prev:
 
 with prev.pkgs.lib; {
   lib = prev.lib // {
-    getRocqReleases = builtins.foldl' (
+    getRocqReleases = foldl' (
       acc: { version, sha256, ... }: acc // { ${version}.sha256 = sha256; }
     ) { };
 
     getRocqDefaultVersion =
-      rocqPackages: versions:
+      drvs: versions:
       let
-        getVersions = flip pipe [
-          (map (attrByPath [ "constraints" ] { }))
-          (map builtins.attrNames)
-          builtins.concatLists
-          unique
-          (lists.sort (a: b: a < b))
-          (map (name: rocqPackages.${name}))
-          (map (drv: if drv.pname == "rocq" then drv.rocq-version else drv.version))
-        ];
+        fetchRocqDeps =
+          drv:
+          if strings.hasPrefix "rocq" drv.meta.name then
+            lists.unique ([ drv ] ++ flatten (map fetchRocqDeps (drv.buildInputs ++ drv.propagatedBuildInputs)))
+          else
+            [ ];
 
-        getCase =
-          release:
-          {
-            cases = attrValues release.constraints;
-            out = release.version;
-          };
+        mkVersions =
+          rocqDeps:
+          flip pipe [
+            (map (attrByPath [ "constraints" ] { }))
+            (map attrNames)
+            concatLists
+            unique
+            (sort (a: b: a < b))
+            (map (name: lists.findFirst (drv: drv.pname == name) null rocqDeps))
+            (map (drv: if drv.pname == "rocq" then drv.rocq-version else drv.version))
+          ];
+
+        mkCase = release: {
+          cases = attrValues release.constraints;
+          out = release.version;
+        };
       in
-      rocqPackages.lib.switch (getVersions versions) (map getCase versions) null;
+      prev.pkgs.rocqPackages.lib.switch
+        (mkVersions (lists.unique (flatten (map fetchRocqDeps drvs))) versions)
+        (map mkCase versions)
+        null;
 
     removeScopeAttrs =
       attrs:

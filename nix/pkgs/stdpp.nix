@@ -13,7 +13,7 @@ let
       sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
 
       constraints = {
-        rocq-core = lib.versions.range "9.0" "9.2";
+        rocq = lib.versions.range "9.0" "9.2";
       };
     }
     {
@@ -21,19 +21,19 @@ let
       sha256 = "sha256-2o8YMkKbXrKHwtfpkdAovxl+2NZZk958GjSSd9wcEIU=";
 
       constraints = {
-        rocq-core = lib.versions.range "9.0" "9.2";
+        rocq = lib.versions.range "9.0" "9.2";
       };
     }
   ];
 in
-mkRocqDerivation {
+mkRocqDerivation rec {
   inherit version;
 
   pname = "stdpp";
   domain = "gitlab.mpi-sws.org";
   owner = "iris";
 
-  defaultVersion = getRocqDefaultVersion rocqPackages releases;
+  defaultVersion = getRocqDefaultVersion propagatedBuildInputs releases;
   release = getRocqReleases releases;
 
   releaseRev =
