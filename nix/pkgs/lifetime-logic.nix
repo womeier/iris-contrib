@@ -14,7 +14,7 @@ let
       sha256 = "sha256-gEs/phsYIHCTqhF+GILcO1Iue7nUzgs/sVlS3BaORiI=";
 
       constraints = {
-        iris = lib.versions.range "4.4.0" "4.5.0";
+        iris = lib.versions.isEq "4.5.0";
       };
     }
   ];
