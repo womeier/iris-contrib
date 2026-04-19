@@ -26,6 +26,8 @@
             default = packages.iris-contrib;
           };
 
+          checks = import ./nix/matrix.nix { inherit packages pkgs; };
+
           formatter = pkgs.nixfmt-tree;
         };
     };

@@ -3,7 +3,7 @@
 with pkgs.lib;
 makeScope pkgs.newScope (self: {
   inherit (pkgs) rocqPackages;
-  inherit (pkgs.rocqPackages) mkRocqDerivation;
+  inherit (pkgs.rocqPackages) mkRocqDerivation stdlib;
 
   stdpp = self.callPackage ./stdpp.nix { };
   iris = self.callPackage ./iris.nix { };

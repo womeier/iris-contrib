@@ -1,8 +1,8 @@
 {
-  mkRocqDerivation,
   rocqPackages,
   stdpp,
   version ? null,
+  ...
 }:
 
 with rocqPackages;
@@ -15,6 +15,7 @@ let
 
       constraints = {
         rocq = lib.versions.range "9.0" "9.2";
+        stdlib = lib.versions.range "9.0" "9.1";
         stdpp = lib.versions.isEq "1.13.0";
       };
     }
@@ -24,6 +25,7 @@ let
 
       constraints = {
         rocq = lib.versions.range "9.0" "9.2";
+        stdlib = lib.versions.range "9.0" "9.1";
         stdpp = lib.versions.isEq "1.12.0";
       };
     }
