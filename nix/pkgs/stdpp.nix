@@ -31,10 +31,11 @@ let
 in
 mkRocqDerivation rec {
   inherit version;
-
   pname = "stdpp";
+
   domain = "gitlab.mpi-sws.org";
   owner = "iris";
+  repo = "stdpp";
 
   defaultVersion = getRocqDefaultVersion propagatedBuildInputs releases;
   release = getRocqReleases releases;
@@ -55,7 +56,8 @@ mkRocqDerivation rec {
   '';
 
   meta = {
-    description = "Extended “Standard Library” for Coq";
+    description = "An extended \"Standard Library\" for Rocq";
+    homepage = "https://gitlab.mpi-sws.org/iris/stdpp";
     license = lib.licenses.bsd3;
   };
 }

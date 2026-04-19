@@ -33,10 +33,11 @@ let
 in
 mkRocqDerivation rec {
   inherit version;
-
   pname = "iris";
+
   domain = "gitlab.mpi-sws.org";
   owner = "iris";
+  repo = "iris";
 
   defaultVersion = getRocqDefaultVersion propagatedBuildInputs releases;
   release = getRocqReleases releases;
@@ -51,8 +52,7 @@ mkRocqDerivation rec {
 
   meta = {
     description = "Rocq development of the Iris Project";
+    homepage = "https://gitlab.mpi-sws.org/iris/iris";
     license = lib.licenses.bsd3;
   };
-
-  passthru = { inherit defaultVersion; };
 }

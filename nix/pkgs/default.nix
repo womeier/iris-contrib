@@ -7,6 +7,7 @@ makeScope pkgs.newScope (self: {
 
   stdpp = self.callPackage ./stdpp.nix { };
   iris = self.callPackage ./iris.nix { };
+  lifetime-logic = self.callPackage ./lifetime-logic.nix { };
 
   iris-contrib =
     let
