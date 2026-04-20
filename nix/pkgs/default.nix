@@ -7,16 +7,15 @@ makeScope pkgs.newScope (self: {
 
   stdpp = self.callPackage ./stdpp.nix { };
   iris = self.callPackage ./iris.nix { };
+  iris-contrib = self.callPackage ./iris-contrib.nix {
+    iris = self.iris.override { version = "master"; };
+  };
 
-  lifetime-logic = self.callPackage ./lifetime-logic.nix { };
-  lambda-rust = self.callPackage ./lambda-rust.nix { };
+  lifetime-logic = self.callPackage ./lifetime-logic.nix {
+    iris = self.iris.override { version = "master"; };
+  };
 
-  iris-contrib =
-    let
-      stdpp = useRocqMaster self.stdpp (readFile ./upstream-pins/stdpp);
-      iris = useRocqMaster (self.iris.override {
-        inherit stdpp;
-      }) (readFile ./upstream-pins/iris);
-    in
-    self.callPackage ./iris-contrib.nix { inherit iris; };
+  lambda-rust = self.callPackage ./lambda-rust.nix {
+    iris = self.iris.override { version = "master"; };
+  };
 })

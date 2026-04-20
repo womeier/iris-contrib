@@ -7,7 +7,6 @@ with prev.pkgs.lib; {
     ) { };
 
     getRocqDefaultVersion =
-      drvs: versions:
       let
         fetchRocqDeps =
           drv:
@@ -17,14 +16,17 @@ with prev.pkgs.lib; {
             [ ];
 
         mkVersions =
-          rocqDeps:
-          flip pipe [
+          let
+            unknown = name: (throw "The constraint ${name} must be part of the dependencies");
+          in
+          rocqDeps: versions:
+          pipe versions [
             (map (attrByPath [ "constraints" ] { }))
             (map attrNames)
             concatLists
             unique
             (sort (a: b: a < b))
-            (map (name: lists.findFirst (drv: drv.pname == name) null rocqDeps))
+            (map (name: lists.findFirst (drv: drv.pname == name) (unknown name) rocqDeps))
             (map (drv: if drv.pname == "rocq" then drv.rocq-version else drv.version))
           ];
 
@@ -33,17 +35,16 @@ with prev.pkgs.lib; {
           out = release.version;
         };
       in
+      drvs: versions:
+      let
+        master = filter ({ version, ... }: version == "master") versions;
+        releases = filter ({ version, ... }: version != "master") versions;
+        sortedVersions = releases ++ master;
+      in
       prev.pkgs.rocqPackages.lib.switch
-        (mkVersions (lists.unique (flatten (map fetchRocqDeps drvs))) versions)
+        (mkVersions (lists.unique (flatten (map fetchRocqDeps drvs))) sortedVersions)
         (map mkCase versions)
         null;
-
-    useRocqMaster =
-      drv: hash:
-      prev.pkgs.rocqPackages.lib.overrideRocqDerivation {
-        defaultVersion = "master";
-        release."master".hash = hash;
-      } drv;
 
     removeScopeAttrs =
       attrs:

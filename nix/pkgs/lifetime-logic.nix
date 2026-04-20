@@ -11,10 +11,10 @@ let
   releases = [
     {
       version = "master";
-      sha256 = "sha256-gEs/phsYIHCTqhF+GILcO1Iue7nUzgs/sVlS3BaORiI=";
+      sha256 = readFile ./upstream-pins/lambda-rust;
 
       constraints = {
-        iris = lib.versions.isEq "4.5.0";
+        iris = lib.versions.isEq "master";
       };
     }
   ];

@@ -32,6 +32,18 @@ rec {
     version = "1.13.0";
   };
 
+  stdpp-9_0-9_0-master = packages.stdpp.override {
+    rocqPackages = pkgs.rocqPackages_9_0;
+    stdlib = pkgs.rocqPackages_9_0.stdlib;
+    version = "master";
+  };
+
+  stdpp-9_1-9_0-master = packages.stdpp.override {
+    rocqPackages = pkgs.rocqPackages_9_1;
+    stdlib = pkgs.rocqPackages_9_1.stdlib;
+    version = "master";
+  };
+
   iris-9_0-9_0-1_12-4_4 = packages.iris.override {
     rocqPackages = pkgs.rocqPackages_9_0;
     stdpp = stdpp-9_0-9_0-1_12;
@@ -56,23 +68,35 @@ rec {
     version = "4.5.0";
   };
 
-  lifetime-logic-9_0-9_0-1_13-4_5 = packages.lifetime-logic.override {
+  iris-9_0-9_0-master = packages.iris.override {
     rocqPackages = pkgs.rocqPackages_9_0;
-    iris = iris-9_0-9_0-1_13-4_5;
+    stdpp = stdpp-9_0-9_0-master;
+    version = "master";
   };
 
-  lifetime-logic-9_1-9_0-1_13-4_5 = packages.lifetime-logic.override {
+  iris-9_1-9_0-master = packages.iris.override {
     rocqPackages = pkgs.rocqPackages_9_1;
-    iris = iris-9_1-9_0-1_13-4_5;
+    stdpp = stdpp-9_1-9_0-master;
+    version = "master";
   };
 
-  lambda-rust-9_0-9_0-1_13-4_5 = packages.lifetime-logic.override {
+  lifetime-logic-9_0-9_0-master = packages.lifetime-logic.override {
     rocqPackages = pkgs.rocqPackages_9_0;
-    iris = iris-9_0-9_0-1_13-4_5;
+    iris = iris-9_0-9_0-master;
   };
 
-  lambda-rust-9_1-9_0-1_13-4_5 = packages.lifetime-logic.override {
+  lifetime-logic-9_1-9_0-master = packages.lifetime-logic.override {
     rocqPackages = pkgs.rocqPackages_9_1;
-    iris = iris-9_1-9_0-1_13-4_5;
+    iris = iris-9_1-9_0-master;
+  };
+
+  lambda-rust-9_0-9_0-master = packages.lifetime-logic.override {
+    rocqPackages = pkgs.rocqPackages_9_0;
+    iris = iris-9_0-9_0-master;
+  };
+
+  lambda-rust-9_1-9_0-master = packages.lifetime-logic.override {
+    rocqPackages = pkgs.rocqPackages_9_1;
+    iris = iris-9_1-9_0-master;
   };
 }

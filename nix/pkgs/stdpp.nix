@@ -10,6 +10,15 @@ with rocqPackages.lib;
 let
   releases = [
     {
+      version = "master";
+      sha256 = readFile ./upstream-pins/stdpp;
+
+      constraints = {
+        rocq = lib.versions.range "9.0" "9.2";
+        stdlib = lib.versions.range "9.0" "9.1";
+      };
+    }
+    {
       version = "1.13.0";
       sha256 = "sha256-kj8oBzarsLB4DDQ43yz4ViQbyzuISqext28wC2Fh3Sw=";
 
