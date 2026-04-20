@@ -1,3 +1,10 @@
+# This file defines every possible combination of dependencies for a specific project:
+#  - `nix flake check` for building each derivations, or;
+#  - `nix build .#checks.x86_64-linux.lambda-rust-9_1-9_0-1_13-4_5` for a specific derivation.
+#
+# The naming convention is to append the version for each dependency, as follows:
+# <project>-<rocq version>-<stdlib version>-<stdpp version>[-<iris-version>[-<project-version>]]
+
 { packages, pkgs }:
 
 rec {
