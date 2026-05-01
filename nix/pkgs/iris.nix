@@ -1,5 +1,7 @@
 {
+  rocqDefaultVersion,
   rocqPackages,
+  rocqReleases,
   stdpp,
   version ? null,
   ...
@@ -43,8 +45,8 @@ mkRocqDerivation rec {
   owner = "iris";
   repo = "iris";
 
-  defaultVersion = getRocqDefaultVersion propagatedBuildInputs releases;
-  release = getRocqReleases releases;
+  defaultVersion = rocqDefaultVersion propagatedBuildInputs releases;
+  release = rocqReleases releases;
 
   releaseRev = v: if lib.length (lib.splitVersion v) == 3 then "iris-${v}" else v;
 

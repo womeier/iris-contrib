@@ -1,5 +1,7 @@
 {
+  rocqDefaultVersion,
   rocqPackages,
+  rocqReleases,
   iris,
   version ? null,
   ...
@@ -27,8 +29,8 @@ mkRocqDerivation rec {
   owner = "iris";
   repo = "lambda-rust";
 
-  defaultVersion = getRocqDefaultVersion propagatedBuildInputs releases;
-  release = getRocqReleases releases;
+  defaultVersion = rocqDefaultVersion propagatedBuildInputs releases;
+  release = rocqReleases releases;
 
   propagatedBuildInputs = [ iris ];
 

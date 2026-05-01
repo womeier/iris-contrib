@@ -1,5 +1,7 @@
 {
+  rocqDefaultVersion,
   rocqPackages,
+  rocqReleases,
   stdlib,
   version ? null,
   ...
@@ -46,8 +48,8 @@ mkRocqDerivation rec {
   owner = "iris";
   repo = "stdpp";
 
-  defaultVersion = getRocqDefaultVersion propagatedBuildInputs releases;
-  release = getRocqReleases releases;
+  defaultVersion = rocqDefaultVersion propagatedBuildInputs releases;
+  release = rocqReleases releases;
 
   releaseRev =
     v:

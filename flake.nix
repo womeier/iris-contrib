@@ -17,14 +17,22 @@
       perSystem =
         { pkgs, system, ... }:
         rec {
-          _module.args.pkgs = import nixpkgs {
-            inherit system;
-            overlays = [ (import ./nix) ];
-          };
-
-          packages = pkgs.lib.removeScopeAttrs (import ./nix/pkgs { inherit pkgs; }) // {
-            default = packages.iris-contrib;
-          };
+          packages =
+            let
+              packages' = (import ./nix/pkgs { inherit pkgs; }) // {
+                default = packages.iris-contrib;
+              };
+            in
+            removeAttrs packages' [
+              "callPackage"
+              "mkRocqDerivation"
+              "newScope"
+              "overrideScope"
+              "packages"
+              "rocqDefaultVersion"
+              "rocqPackages"
+              "rocqReleases"
+            ];
 
           checks = import ./nix/matrix.nix { inherit packages pkgs; };
 
