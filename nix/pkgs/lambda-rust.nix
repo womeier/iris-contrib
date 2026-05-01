@@ -12,11 +12,11 @@ with rocqPackages.lib;
 let
   releases = [
     {
-      version = "master";
-      sha256 = readFile ./upstream-pins/lambda-rust;
+      version = "nightly";
+      sha256 = readFile ./nightly-pins/lambda-rust;
 
       constraints = {
-        iris = lib.versions.isEq "master";
+        iris = lib.versions.isEq "nightly";
       };
     }
   ];
@@ -31,6 +31,8 @@ mkRocqDerivation rec {
 
   defaultVersion = rocqDefaultVersion propagatedBuildInputs releases;
   release = rocqReleases releases;
+
+  releaseRev = v: if v == "nightly" then "master" else v;
 
   propagatedBuildInputs = [ iris ];
 

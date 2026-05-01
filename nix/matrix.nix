@@ -32,16 +32,16 @@ rec {
     version = "1.13.0";
   };
 
-  stdpp-9_0-9_0-master = pkgs.rocqPackages_9_0.stdpp.override {
+  stdpp-9_0-9_0-nightly = pkgs.rocqPackages_9_0.stdpp.override {
     rocqPackages = pkgs.rocqPackages_9_0;
     stdlib = pkgs.rocqPackages_9_0.stdlib;
-    version = "master";
+    version = "nightly";
   };
 
-  stdpp-9_1-9_0-master = pkgs.rocqPackages_9_1.stdpp.override {
+  stdpp-9_1-9_0-nightly = pkgs.rocqPackages_9_1.stdpp.override {
     rocqPackages = pkgs.rocqPackages_9_1;
     stdlib = pkgs.rocqPackages_9_1.stdlib;
-    version = "master";
+    version = "nightly";
   };
 
   iris-9_0-9_0-1_12-4_4 = pkgs.rocqPackages_9_0.iris.override {
@@ -68,35 +68,35 @@ rec {
     version = "4.5.0";
   };
 
-  iris-9_0-9_0-master = pkgs.rocqPackages_9_0.iris.override {
+  iris-9_0-9_0-nightly = pkgs.rocqPackages_9_0.iris.override {
     rocqPackages = pkgs.rocqPackages_9_0;
-    stdpp = stdpp-9_0-9_0-master;
-    version = "master";
+    stdpp = stdpp-9_0-9_0-nightly;
+    version = "nightly";
   };
 
-  iris-9_1-9_0-master = pkgs.rocqPackages_9_1.iris.override {
+  iris-9_1-9_0-nightly = pkgs.rocqPackages_9_1.iris.override {
     rocqPackages = pkgs.rocqPackages_9_1;
-    stdpp = stdpp-9_1-9_0-master;
-    version = "master";
+    stdpp = stdpp-9_1-9_0-nightly;
+    version = "nightly";
   };
 
-  lifetime-logic-9_0-9_0-master = pkgs.rocqPackages_9_0.lifetime-logic.override {
+  lifetime-logic-9_0-9_0-nightly = pkgs.rocqPackages_9_0.lifetime-logic.override {
     rocqPackages = pkgs.rocqPackages_9_0;
-    iris = iris-9_0-9_0-master;
+    iris = iris-9_0-9_0-nightly;
   };
 
-  lifetime-logic-9_1-9_0-master = pkgs.rocqPackages_9_1.lifetime-logic.override {
+  lifetime-logic-9_1-9_0-nightly = pkgs.rocqPackages_9_1.lifetime-logic.override {
     rocqPackages = pkgs.rocqPackages_9_1;
-    iris = iris-9_1-9_0-master;
+    iris = iris-9_1-9_0-nightly;
   };
 
-  lambda-rust-9_0-9_0-master = pkgs.rocqPackages_9_0.lifetime-logic.override {
+  lambda-rust-9_0-9_0-nightly = pkgs.rocqPackages_9_0.lifetime-logic.override {
     rocqPackages = pkgs.rocqPackages_9_0;
-    iris = iris-9_0-9_0-master;
+    iris = iris-9_0-9_0-nightly;
   };
 
-  lambda-rust-9_1-9_0-master = pkgs.rocqPackages_9_1.lifetime-logic.override {
+  lambda-rust-9_1-9_0-nightly = pkgs.rocqPackages_9_1.lifetime-logic.override {
     rocqPackages = pkgs.rocqPackages_9_1;
-    iris = iris-9_1-9_0-master;
+    iris = iris-9_1-9_0-nightly;
   };
 }

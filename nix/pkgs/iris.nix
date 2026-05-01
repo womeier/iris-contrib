@@ -12,11 +12,11 @@ with rocqPackages.lib;
 let
   releases = [
     {
-      version = "master";
-      sha256 = readFile ./upstream-pins/iris;
+      version = "nightly";
+      sha256 = readFile ./nightly-pins/iris;
 
       constraints = {
-        stdpp = lib.versions.isEq "master";
+        stdpp = lib.versions.isEq "nightly";
       };
     }
     {
@@ -48,7 +48,14 @@ mkRocqDerivation rec {
   defaultVersion = rocqDefaultVersion propagatedBuildInputs releases;
   release = rocqReleases releases;
 
-  releaseRev = v: if lib.length (lib.splitVersion v) == 3 then "iris-${v}" else v;
+  releaseRev =
+    v:
+    if v == "nightly" then
+      "master"
+    else if lib.length (lib.splitVersion v) == 3 then
+      "iris-${v}"
+    else
+      v;
 
   propagatedBuildInputs = [ stdpp ];
 

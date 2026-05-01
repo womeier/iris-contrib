@@ -5,15 +5,15 @@ let
     stdpp = self.callPackage ./stdpp.nix { };
     iris = self.callPackage ./iris.nix { };
     iris-contrib = self.callPackage ./iris-contrib.nix {
-      iris = self.iris.override { version = "master"; };
+      iris = self.iris.override { version = "nightly"; };
     };
 
     lifetime-logic = self.callPackage ./lifetime-logic.nix {
-      iris = self.iris.override { version = "master"; };
+      iris = self.iris.override { version = "nightly"; };
     };
 
     lambda-rust = self.callPackage ./lambda-rust.nix {
-      iris = self.iris.override { version = "master"; };
+      iris = self.iris.override { version = "nightly"; };
     };
   };
 in
@@ -51,9 +51,9 @@ let
     in
     drvs: versions:
     let
-      master = filter ({ version, ... }: version == "master") versions;
-      releases = filter ({ version, ... }: version != "master") versions;
-      sortedVersions = releases ++ master;
+      nightlies = filter ({ version, ... }: version == "nightly") versions;
+      releases = filter ({ version, ... }: version != "nightly") versions;
+      sortedVersions = releases ++ nightlies;
     in
     pkgs.rocqPackages.lib.switch
       (mkVersions (lists.unique (flatten (map fetchRocqDeps drvs))) sortedVersions)
@@ -62,17 +62,19 @@ let
 
   rocqReleases = foldl' (acc: { version, sha256, ... }: acc // { ${version}.sha256 = sha256; }) { };
 
-  mkRocqPackages = base: base.overrideScope (
-    _: prev:
-    makeScope pkgs.newScope (
-      self:
-      {
-        inherit rocqDefaultVersion rocqReleases;
-        inherit (prev) stdlib;
-      }
-      // packages self
-    )
-  );
+  mkRocqPackages =
+    base:
+    base.overrideScope (
+      _: prev:
+      makeScope pkgs.newScope (
+        self:
+        {
+          inherit rocqDefaultVersion rocqReleases;
+          inherit (prev) stdlib;
+        }
+        // packages self
+      )
+    );
 in
 {
   rocqPackages = mkRocqPackages pkgs.rocqPackages;

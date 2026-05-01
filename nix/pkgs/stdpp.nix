@@ -12,8 +12,8 @@ with rocqPackages.lib;
 let
   releases = [
     {
-      version = "master";
-      sha256 = readFile ./upstream-pins/stdpp;
+      version = "nightly";
+      sha256 = readFile ./nightly-pins/stdpp;
 
       constraints = {
         rocq = lib.versions.range "9.0" "9.2";
@@ -53,7 +53,9 @@ mkRocqDerivation rec {
 
   releaseRev =
     v:
-    if v == "1.12.0" then
+    if v == "nightly" then
+      "master"
+    else if v == "1.12.0" then
       "coq-stdpp-1.12.0"
     else if lib.length (lib.splitVersion v) == 3 then
       "stdpp-${v}"
