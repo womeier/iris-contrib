@@ -5,7 +5,12 @@
   };
 
   outputs =
-    inputs@{ flake-parts, nixpkgs, ... }:
+    inputs@{
+      flake-parts,
+      self,
+      nixpkgs,
+      ...
+    }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "aarch64-darwin"
@@ -14,27 +19,23 @@
         "x86_64-linux"
       ];
 
+      flake = {
+        overlays.default = import ./nix/pkgs;
+      };
+
       perSystem =
         { pkgs, system, ... }:
         rec {
-          packages =
-            let
-              packages' = (import ./nix/pkgs { inherit pkgs; }) // {
-                default = packages.iris-contrib;
-              };
-            in
-            removeAttrs packages' [
-              "callPackage"
-              "mkRocqDerivation"
-              "newScope"
-              "overrideScope"
-              "packages"
-              "rocqDefaultVersion"
-              "rocqPackages"
-              "rocqReleases"
-            ];
+          _module.args.pkgs = import nixpkgs {
+            inherit system;
+            overlays = [ self.overlays.default ];
+          };
 
-          checks = import ./nix/matrix.nix { inherit packages pkgs; };
+          packages.default = pkgs.rocqPackages.iris-contrib;
+
+          checks = import ./nix/matrix.nix {
+            inherit pkgs;
+          };
 
           formatter = pkgs.nixfmt-tree;
         };

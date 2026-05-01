@@ -1,4 +1,22 @@
-{ pkgs, ... }:
+_: pkgs:
+
+let
+  packages = self: {
+    stdpp = self.callPackage ./stdpp.nix { };
+    iris = self.callPackage ./iris.nix { };
+    iris-contrib = self.callPackage ./iris-contrib.nix {
+      iris = self.iris.override { version = "master"; };
+    };
+
+    lifetime-logic = self.callPackage ./lifetime-logic.nix {
+      iris = self.iris.override { version = "master"; };
+    };
+
+    lambda-rust = self.callPackage ./lambda-rust.nix {
+      iris = self.iris.override { version = "master"; };
+    };
+  };
+in
 
 with pkgs.lib;
 let
@@ -42,26 +60,23 @@ let
       (map mkCase versions)
       null;
 
-  rocqReleases = foldl' (
-    acc: { version, sha256, ... }: acc // { ${version}.sha256 = sha256; }
-  ) { };
+  rocqReleases = foldl' (acc: { version, sha256, ... }: acc // { ${version}.sha256 = sha256; }) { };
+
+  mkRocqPackages = base: base.overrideScope (
+    _: prev:
+    makeScope pkgs.newScope (
+      self:
+      {
+        inherit rocqDefaultVersion rocqReleases;
+        inherit (prev) stdlib;
+      }
+      // packages self
+    )
+  );
 in
-makeScope pkgs.newScope (self: {
-  inherit rocqDefaultVersion rocqReleases;
-  inherit (pkgs) rocqPackages;
-  inherit (pkgs.rocqPackages) mkRocqDerivation stdlib;
+{
+  rocqPackages = mkRocqPackages pkgs.rocqPackages;
 
-  stdpp = self.callPackage ./stdpp.nix { };
-  iris = self.callPackage ./iris.nix { };
-  iris-contrib = self.callPackage ./iris-contrib.nix {
-    iris = self.iris.override { version = "master"; };
-  };
-
-  lifetime-logic = self.callPackage ./lifetime-logic.nix {
-    iris = self.iris.override { version = "master"; };
-  };
-
-  lambda-rust = self.callPackage ./lambda-rust.nix {
-    iris = self.iris.override { version = "master"; };
-  };
-})
+  rocqPackages_9_0 = mkRocqPackages pkgs.rocqPackages_9_0;
+  rocqPackages_9_1 = mkRocqPackages pkgs.rocqPackages_9_1;
+}
