@@ -65,15 +65,11 @@ let
   mkRocqPackages =
     base:
     base.overrideScope (
-      _: prev:
-      makeScope pkgs.newScope (
-        self:
-        {
-          inherit rocqDefaultVersion rocqReleases;
-          inherit (prev) stdlib;
-        }
-        // packages self
-      )
+      self: _:
+      {
+        inherit rocqDefaultVersion rocqReleases;
+      }
+      // packages self
     );
 in
 {
