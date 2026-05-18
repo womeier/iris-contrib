@@ -11,7 +11,7 @@ This repository only contains utility lemmas, with no additional tactics.
 ## Prerequisites
 
 This version is known to compile with:
- - Rocq 9.0.0
+ - Rocq 9.2.0
  - A development version of [Iris](https://gitlab.mpi-sws.org/iris/iris)
 
 ## Building from source
