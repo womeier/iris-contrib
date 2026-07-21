@@ -13,6 +13,13 @@ With each new release of Iris, a new chapter will be created, allowing one to fi
 
 ## Iris master
 
+- 2026-07-20: Add `big_sepL_replicate_indexed_offset`,
+  `big_sepL_replicate_indexed`, `big_sepL_join_offset`, `big_sepL_join`,
+  `big_sepL_mapM_offset`, `big_sepL_mapM`, `big_sepL_exists_zip_offset`,
+  `big_sepL_exists_zip`, `big_sepL_exists_offset`, `big_sepL_exists`,
+  `big_sepL_extend_l`, `big_sepL_extend_r`, `big_sepL2_elim_l`, and
+  `big_sepL2_elim_r` to `iris/bi/big_op.v`, by Kimaya Bedarkar.
+
 - 2026-01-08: Add a multiset codomain operator `gmap_codom` for `FinMap`s and prove some
     theories about it, by Johannes Hostert.
 
