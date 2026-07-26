@@ -160,3 +160,49 @@ Proof.
     + set_solver.
     + apply IH in Hel. set_solver.
 Qed.
+
+Lemma list_difference_app_r `{!EqDecision A} (l k1 k2 : list A) :
+  list_difference l (k1 ++ k2) =
+    list_difference (list_difference l k1) k2.
+Proof.
+  induction l as [|x l IH] in k1, k2 |-*; simpl; first done.
+  case_decide.
+  - case_decide; simpl; first by rewrite IH.
+    case_decide; simpl; first by rewrite IH.
+    set_solver.
+  - case_decide; simpl; first set_solver.
+    case_decide; simpl; first set_solver.
+    by rewrite IH.
+Qed.
+
+Lemma list_difference_singleton_not_elem `{!EqDecision A} (x : A) l :
+  x ∉ l →
+  list_difference l [x] = l.
+Proof.
+  induction l as [|y l IH]; simpl; first done.
+  rewrite not_elem_of_cons. intros [Hxy Hx].
+  destruct (decide_rel (∈) y [x]) as [Hy|Hy].
+  - set_solver.
+  - simpl. f_equal. by apply IH.
+Qed.
+
+Lemma list_omap_compose {A B C} (f : A → option B) (g : B → option C)
+    (l : list A) :
+  omap g (omap f l) = omap (mbind g ∘ f) l.
+Proof.
+  induction l as [|x l IH]; simpl; first done.
+  destruct (f x) as [y|]; simpl; last exact IH.
+  destruct (g y); simpl; first by f_equiv.
+  exact IH.
+Qed.
+
+Lemma suffix_app_inv_r {A} (l1 l2 l3 : list A) :
+  length l1 ≤ length l3 →
+  l1 `suffix_of` l2 ++ l3 →
+  l1 `suffix_of` l3.
+Proof.
+  intros Hlen (l4 & Hsuffix).
+  apply app_eq_inv in Hsuffix as [(l5 & -> & ->)|(l5 & -> & ->)].
+  - rewrite length_app in Hlen. destruct l5; first done. simpl in Hlen. lia.
+  - by apply suffix_app_r.
+Qed.
