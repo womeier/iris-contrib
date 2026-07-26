@@ -13,6 +13,10 @@ With each new release of Iris, a new chapter will be created, allowing one to fi
 
 ## Iris master
 
+- 2026-07-20: Add `list_difference_app_r`,
+  `list_difference_singleton_not_elem`, `list_omap_compose`, and
+  `suffix_app_inv_r` to `stdpp/list.v`, by Kimaya Bedarkar.
+
 - 2026-07-20: Add `big_sepL_replicate_indexed_offset`,
   `big_sepL_replicate_indexed`, `big_sepL_join_offset`, `big_sepL_join`,
   `big_sepL_mapM_offset`, `big_sepL_mapM`, `big_sepL_exists_zip_offset`,
