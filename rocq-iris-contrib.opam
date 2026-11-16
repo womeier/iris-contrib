@@ -17,7 +17,7 @@ tags: [
 depends: [
   "rocq-core" { (>= "9.0" & < "9.3~") | (= "dev") }
   "rocq-stdlib" { (>= "9.0") | (= "dev") }
-  "rocq-iris" { (= "dev.2026-11-11.1.f58daaf4") | (= "dev") }
+  "rocq-iris" { (= "dev.2026-11-15.0.7a45f0d4") | (= "dev") }
 ]
 
 build: [make "-j%{jobs}%"]
