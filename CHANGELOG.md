@@ -13,6 +13,10 @@ With each new release of Iris, a new chapter will be created, allowing one to fi
 
 ## Iris master
 
+- 2026-10-07: Add `drop_last`, `sum_list_with_mono`,
+  `sum_list_with_const`, and `sum_list_with_eq` to `stdpp/list.v`,
+  by Kimaya Bedarkar.
+
 - 2026-07-20: Add `list_difference_app_r`,
   `list_difference_singleton_not_elem`, `list_omap_compose`, and
   `suffix_app_inv_r` to `stdpp/list.v`, by Kimaya Bedarkar.

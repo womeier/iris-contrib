@@ -1,6 +1,15 @@
 From stdpp Require Import list.
 From iris_contrib Require Import prelude.
 
+Lemma drop_last {A} (l : list A) (x : A) :
+  last l = Some x → drop (length l - 1) l = [x].
+Proof.
+  move=> Hlast. apply last_Some in Hlast as [prefix Hl].
+  rewrite Hl length_app /=.
+  have -> : length prefix + 1 - 1 = length prefix by lia.
+  by rewrite drop_app_length.
+Qed.
+
 Lemma list_max_insert (l : list nat) i n :
   list_max (<[i := n]> l) ≤ Nat.max n (list_max l).
 Proof.
@@ -19,6 +28,36 @@ Proof.
   destruct i as [ | i]; simpl.
   - intros [= ->]. lia.
   - intros Ha ?. eapply IH in Ha; lia.
+Qed.
+
+Lemma sum_list_with_mono {A} (l : list A) f1 f2 :
+  (∀ x, x ∈ l → f1 x ≤ f2 x) →
+  sum_list_with f1 l ≤ sum_list_with f2 l.
+Proof.
+  induction l as [|x l IH]; move=> Hmono; simpl; first lia.
+  apply: Nat.add_le_mono.
+  - apply: Hmono. by left.
+  - apply: IH => y Hy. apply: Hmono. by right.
+Qed.
+
+Lemma sum_list_with_const {A} (l : list A) f k :
+  (∀ x, x ∈ l → f x = k) →
+  sum_list_with f l = k * length l.
+Proof.
+  induction l as [|x l IH]; move=> Hconst; simpl; first lia.
+  rewrite (Hconst x); last by left.
+  rewrite IH; first lia.
+  move=> y Hy. apply: Hconst. by right.
+Qed.
+
+Lemma sum_list_with_eq {A} (l : list A) f1 f2 :
+  (∀ x, x ∈ l → f1 x = f2 x) →
+  sum_list_with f1 l = sum_list_with f2 l.
+Proof.
+  induction l as [|x l IH]; move=> Heq; simpl; first done.
+  f_equal.
+  - apply: Heq. by left.
+  - apply: IH => y Hy. apply: Heq. by right.
 Qed.
 
 Lemma list_lookup_omap_Some {A B} (l : list A) (f : A → option B) x y i :
